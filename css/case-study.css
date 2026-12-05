@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Case-study pages (inprop / geofree / ckob).
+   Loaded after dist/geofree.css and css/designer.css.
+   ========================================================================== */
+main .ufo--case-study-container {
+  --h1Font: var(--font-head);
+  --h2Font: var(--font-head);
+  --h3Font: var(--font-head);
+  --h4Font: var(--font-body);
+  --p1Font: var(--font-body);
+  --p2Font: var(--font-body);
+  --projectTitleFont: var(--font-head);
+  --projectSubTitFont: var(--font-body);
+  --ctaButtonFont: var(--font-body);
+  --h1Color: var(--ink);
+  --h2Color: var(--ink);
+  --h3Color: var(--ink);
+  --h4Color: var(--accent);
+  --p1Color: var(--muted);
+  --p2Color: var(--muted);
+  --hoverColor: var(--accent);
+  --ctaButtonColor: var(--accent);
+  --h1Size: clamp(30px, 4vw, 46px);
+  --h1Height: 1.1;
+  --h2Height: 1.15;
+  --h3Size: 26px;
+  --h3Height: 1.25;
+  --h4Size: 13px;
+  --h4Height: 1.4;
+  --p1Size: 18px;
+  --p1Height: 1.75;
+  --p2Size: 16px;
+  --p2Height: 1.7;
+  --h1Weight: 700;
+  --h2Weight: 700;
+  --h3Weight: 700;
+  --h4Weight: 700;
+  background: transparent;
+  color: var(--ink);
+}
+main { background: transparent !important; }
+.ufo-sec { background: transparent !important; }
+.ufo-sec h1,
+.ufo-sec h2,
+.ufo-sec h3 { font-family: var(--font-head) !important; letter-spacing: -0.025em; color: var(--ink); }
+.ufo-sec h1,
+.ufo-sec .h1 { font-weight: 700; }
+.ufo-sec h2,
+.ufo-sec .h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; font-weight: 700; }
+.ufo-sec h3,
+.ufo-sec .h3 { font-weight: 700; }
+
+/* small caps labels (My Role, Duration, section kickers) */
+.ufo-sec h4,
+.ufo-sec .h4 {
+  font-family: var(--font-body) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent) !important;
+}
+.ufo-sec h4 strong { font-weight: 700; }
+.ufo-sec p,
+.ufo-sec li,
+.ufo-sec .text-container {
+  font-family: var(--font-body) !important;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.ufo-sec ul,
+.ufo-sec ol { padding-left: 22px; }
+.ufo-sec li { margin-bottom: 6px; }
+.ufo-sec li::marker { color: var(--accent); }
+.ufo-sec strong { color: var(--ink); font-weight: 600; }
+.ufo-sec a { color: var(--accent); text-underline-offset: 3px; }
+.ufo-sec a:hover { color: var(--ink); }
+
+/* readable text column */
+.ufo-sec--text .text-container { max-width: 760px; }
+
+/* ---------- Hero ---------- */
+.ufo-sec--header-main { margin-bottom: 0; }
+.ufo-sec--header-main .ufo-sec--bg { background-size: cover; background-position: center; }
+.ufo-sec--header-main h1,
+.ufo-sec--header-main .h1 {
+  font-family: var(--font-head) !important;
+  font-size: clamp(44px, 7vw, 92px) !important;
+  line-height: 1 !important;
+  letter-spacing: -0.04em;
+}
+.ufo-sec--header-main p,
+.ufo-sec--header-main .text-container { font-size: clamp(17px, 1.7vw, 22px); line-height: 1.6; }
+
+/* ---------- Hero image as a framed showcase ---------- */
+.ufo-sec--header-main {
+  --hero-tint: var(--accent);
+  overflow: visible;
+  padding: clamp(20px, 3vw, 40px) clamp(16px, 4vw, 56px) clamp(8px, 2vw, 24px);
+}
+.ufo-sec--header-main .ufo-grid { display: none; }
+.ufo-sec--header-main .ufo-sec--bg {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 1280px;
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center !important;
+  border-radius: clamp(18px, 2.4vw, 32px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--hero-tint) 35%, transparent),
+    0 30px 60px -24px color-mix(in srgb, var(--hero-tint) 70%, transparent),
+    0 12px 24px -12px rgba(20, 16, 40, 0.25);
+  transform-origin: 50% 100%;
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease;
+}
+.ufo-sec--header-main .ufo-sec--bg:hover { transform: translateY(-6px) scale(1.01); }
+.hero-ckob { --hero-tint: #ff6b5e; }
+.hero-geofree { --hero-tint: #8fd13f; }
+.hero-inprop { --hero-tint: #7566b8; }
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ufo-sec--header-main .ufo-sec--bg { animation: none; transition: none; }
+  .ufo-sec--header-main .ufo-sec--bg:hover { transform: none; }
+}
+
+/* ---------- Role / duration / tools cards ---------- */
+.ufo-sec--columns { padding-top: 40px; padding-bottom: 8px; }
+.ufo--columns { gap: 16px; }
+.ufo--columns .ufo--column {
+  height: 100%;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+}
+.ufo--columns .ufo--column h4 { margin: 0 0 6px; }
+.ufo--columns .ufo--column p,
+.ufo--columns .ufo--column li { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); }
+
+/* ---------- Section headers ---------- */
+.ufo-sec--header { padding-top: 56px; }
+.ufo-sec--header .text-container { grid-column: 2 / span 12 !important; max-width: none; }
+.ufo-sec--header .text-container,
+.ufo-sec--header .ufo--basic-text-area { text-align: left !important; }
+.ufo-sec--header h1,
+.ufo-sec--header .h1,
+.ufo-sec--header h2 {
+  display: inline;
+  font-family: var(--font-head) !important;
+  font-size: clamp(30px, 4vw, 46px) !important;
+  font-weight: 700;
+  line-height: 1.25 !important;
+  letter-spacing: -0.03em;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  background: linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 92%, transparent 92%) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Images ---------- */
+.ufo-sec .media-box img,
+.ufo-sec img.media-image,
+.ufo-sec .image img,
+.ufo-sec img.medium-zoom-image {
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.ufo-sec--media .media-container { padding-top: 8px; padding-bottom: 8px; }
+.ufo-sec .media-video,
+.ufo-sec video { border-radius: 22px; box-shadow: var(--shadow); }
+.mockup-display .mockup-image { box-shadow: none; border-radius: 0; }
+
+/* ---------- Step navigation (geofree) ---------- */
+.ufo-sec--navigation .nav-step {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.ufo-sec--navigation .nav-step:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.step-number { font-family: var(--font-serif) !important; font-style: italic; font-size: 34px; color: var(--accent); }
+.step-name { font-family: var(--font-head) !important; font-weight: 600; color: var(--ink); }
+
+/* ---------- Stats ---------- */
+.ufo-sec--stat .stat-data {
+  padding: 26px;
+  border-radius: 24px;
+  background: var(--dark);
+  text-align: center;
+}
+.ufo-sec--stat .stat-data:nth-child(even) { background: var(--lime); }
+.ufo-sec--stat .stat-data .unit { font-size: clamp(16px, 2vw, 24px) !important; word-break: normal; overflow-wrap: normal; hyphens: none; }
+.ufo-sec--stat .stat-data .number,
+.ufo-sec--stat .stat-data .unit,
+.ufo-sec--stat .stat-data h2,
+.ufo-sec--stat .stat-data .h2 {
+  font-family: var(--font-head) !important;
+  font-style: normal !important;
+  font-size: clamp(36px, 5vw, 60px) !important;
+  font-weight: 700;
+  color: var(--lime) !important;
+  background: none;
+}
+.ufo-sec--stat .stat-data .unit { font-size: clamp(16px, 2vw, 24px) !important; }
+.ufo-sec--stat .stat-data:nth-child(even) .number,
+.ufo-sec--stat .stat-data:nth-child(even) .unit,
+.ufo-sec--stat .stat-data:nth-child(even) h2,
+.ufo-sec--stat .stat-data:nth-child(even) .h2 { color: var(--ink) !important; }
+.ufo-sec--stat .stat-data p,
+.ufo-sec--stat .stat-data h4,
+.ufo-sec--stat .stat-data .h4 { color: #c9c6d4 !important; font-size: 15px !important; text-transform: none; letter-spacing: 0; }
+.ufo-sec--stat .stat-data:nth-child(even) p,
+.ufo-sec--stat .stat-data:nth-child(even) h4,
+.ufo-sec--stat .stat-data:nth-child(even) .h4 { color: #3b3a2a !important; }
+
+/* ---------- Quotes ---------- */
+.blockquote-wrapper .blockquote,
+blockquote {
+  padding: 26px 30px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 20px;
+  background: var(--card);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+.footer-wrap { display: flex; align-items: center; justify-content: space-between; margin-top: 56px; padding: 22px 40px; }
+.footer-links { margin-right: 0; gap: 14px; }
+
+@media (max-width: 767px) {
+  .ufo-sec p, .ufo-sec li, .ufo-sec .text-container { font-size: 17px; }
+  .footer-wrap { flex-direction: column; gap: 10px; padding: 20px; }
+}
+
+/* Outcome / at-a-glance block */
+.cs-outcome { padding: 8px 0 24px; }
+.cs-outcome-inner { grid-column: 1 / -1; background: var(--card); border: 1px solid var(--line, #e6e2d8); border-radius: 20px; padding: clamp(20px, 3vw, 36px); box-sizing: border-box; }
+@media (min-width: 900px) { .cs-outcome-inner { grid-column: 2 / span 12; } }
+.cs-outcome-label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+.cs-outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; }
+.cs-outcome-grid h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cs-outcome-grid p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink); }
+.cs-outcome-result { background: var(--lime); border-radius: 14px; padding: 16px 18px; }
+.cs-outcome-result h4 { color: var(--ink); }
+@media (max-width: 800px) { .cs-outcome-grid { grid-template-columns: 1fr; } }
+
+/* ---------- InProp images ---------- */
+/* every full-width image sits in the same column as the text (cols 2-13) */
+.page-inprop #section-12-1 .media-container,
+.page-inprop #section-19 .media-container { grid-column: 1 / -1; width: 100% !important; min-width: 0 !important; max-width: none; margin: 0; padding: 8px 0 !important; box-sizing: border-box; }
+@media (min-width: 900px) {
+  .page-inprop #section-12-1 .media-container,
+  .page-inprop #section-19 .media-container { grid-column: 2 / span 12; }
+}
+.page-inprop #section-12-1 .media-box,
+.page-inprop #section-19 .media-box { background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
+.page-inprop #section-12-1 .media-box img,
+.page-inprop #section-19 .media-box img { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+.page-inprop #section-12-1 .media-caption p { text-align: left; font-size: 14px; color: var(--muted); }
+
+/* logo + style guide: compact tiles */
+.page-inprop .inprop-logo-tile { background: var(--accent-soft); border-radius: 24px; padding: 28px; display: flex; justify-content: center; align-items: center; }
+.page-inprop .inprop-logo-tile img { max-height: 280px; width: auto; max-width: 100%; box-shadow: none; border-radius: 12px; }
+.page-inprop #section-13-2 .media-box img { max-height: 340px; width: 100%; object-fit: cover; }
+
+/* stat tiles: same size and vertical rhythm in every tile */
+.ufo-sec--stat .statistics-columns .stat-data { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 170px; }
+.ufo-sec--stat .statistics-columns .stat-data .h2 { font-size: clamp(36px, 5vw, 60px) !important; line-height: 1.1 !important; margin: 0 0 8px !important; padding: 0 !important; }
+.ufo-sec--stat .statistics-columns .stat-data .h4 { margin: 0 !important; }
+.ufo-sec--stat .statistics-columns .stat-data,
+.ufo-sec--stat .statistics-columns .stat-data:first-child,
+.ufo-sec--stat .statistics-columns .stat-data:last-child { padding: 26px !important; }
+
+.cs-facts { list-style: none; margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line, #e6e2d8); display: flex; flex-wrap: wrap; gap: 12px 36px; }
+.cs-facts li { display: flex; align-items: baseline; gap: 10px; }
+.cs-facts b { font-family: var(--font-head); font-size: clamp(28px, 4vw, 40px); line-height: 1; color: var(--accent); letter-spacing: -.02em; }
+.cs-facts span { font-size: 14px; color: var(--muted); }
+
+/* Spacing between stat tiles */
+.ufo-sec--stat .statistics-columns { gap: 16px !important; }
+@media (max-width: 800px) { .ufo-sec--stat .statistics-columns { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* visually hidden H1 (hero titles are baked into the hero images) */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* section titles that were <h1>, now <h2 class="h1">: keep their size */
+.ufo-sec h2.h1 { font-size: var(--h1Size); line-height: var(--h1Height); }
+
+/* Stat tiles: all lime with black text (consistent, readable) */
+.ufo-sec--stat .stat-data,
+.ufo-sec--stat .stat-data:nth-child(even) { background: var(--lime); }
+.ufo-sec--stat .stat-data .number,
+.ufo-sec--stat .stat-data .unit,
+.ufo-sec--stat .stat-data h2,
+.ufo-sec--stat .stat-data .h2 { color: var(--ink) !important; }
+.ufo-sec--stat .stat-data p,
+.ufo-sec--stat .stat-data h4,
+.ufo-sec--stat .stat-data .h4 { color: #3b3a2a !important; }
