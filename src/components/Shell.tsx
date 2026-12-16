@@ -13,7 +13,14 @@ export function Shell({
   const twin = noTwin ? undefined : pathFor(otherLang(lang), path);
   return (
     <>
-      <div id="preloader" aria-hidden="true"><div className="loader_line" /></div>
+      <div id="preloader" aria-hidden="true">
+        <div className="pl-inner">
+          <span className="pl-tag">Portfolio · Berlin</span>
+          <span className="pl-name"><span>Manvitha</span><i className="pl-dot" /></span>
+          <span className="pl-role">Product Manager</span>
+          <span className="pl-bar"><b /></span>
+        </div>
+      </div>
       <Nav lang={lang} current={current ?? (path === "/about" ? "about" : "projects")} twinHref={twin} />
       {children}
       <footer className="footer-wrap">
